@@ -4,9 +4,13 @@ Chapters are grouped by the title of their first heading, dropping the
 subsection number: 'Tema 1.1', 'Tema 1.2'... go together in 'Tema 1'.
 Chapters without sections (e.g. 'Uso de Python') are added to every PDF.
 
+With --enunciados, only the statements (prob*.md) are included, without
+the solved notebooks, giving a short hand-out per tema.
+
 Usage:
     python build_pdfs.py                    # all temas in _toc.yml
     python build_pdfs.py tema-1 tema-2      # only the given temas
+    python build_pdfs.py --enunciados       # statements only, all temas
 
 The PDFs are written to ao_notebooks/_build/pdf/
 """
@@ -49,13 +53,20 @@ def find_jupyter_book():
     return shutil.which("jupyter-book")
 
 
-def build_group(jb, title, entries, common, config):
-    slug = "ao-" + slugify(title)
+def build_group(jb, title, entries, common, config, statements=False):
+    name = slugify(title)
+    if statements:
+        name += "-enunciados"
+        # Only the statement of each subtema, without the notebooks
+        chapters = [{"file": entry["file"]} for entry in entries]
+    else:
+        chapters = common + entries
+    slug = "ao-" + name
 
-    workdir = BUILD / "pdf-temas" / slugify(title)
+    workdir = BUILD / "pdf-temas" / name
     workdir.mkdir(parents=True, exist_ok=True)
 
-    toc = {"format": "jb-book", "root": "index", "chapters": common + entries}
+    toc = {"format": "jb-book", "root": "index", "chapters": chapters}
     toc_path = workdir / "toc.yml"
     with open(toc_path, "w", encoding="utf-8") as fd:
         yaml.safe_dump(toc, fd, allow_unicode=True, sort_keys=False)
@@ -63,12 +74,25 @@ def build_group(jb, title, entries, common, config):
     cfg = dict(config)
     cfg["title"] = f"{config['title']}. {title}"
     cfg["latex"] = {"latex_documents": {"targetname": f"{slug}.tex"}}
+    if statements:
+        cfg["title"] += ". Enunciados"
+        # Short hand-out: article-like layout, without table of contents
+        cfg["latex"]["latex_documents"]["theme"] = "howto"
+        sphinx = dict(cfg.get("sphinx", {}))
+        sphinx_config = dict(sphinx.get("config", {}))
+        latex_elements = dict(sphinx_config.get("latex_elements", {}))
+        latex_elements["tableofcontents"] = ""
+        # The book preamble configures pgfplots, not loaded in this layout
+        latex_elements.pop("preamble", None)
+        sphinx_config["latex_elements"] = latex_elements
+        sphinx["config"] = sphinx_config
+        cfg["sphinx"] = sphinx
     cfg_path = workdir / "config.yml"
     with open(cfg_path, "w", encoding="utf-8") as fd:
         yaml.safe_dump(cfg, fd, allow_unicode=True, sort_keys=False)
 
-    chapters = ", ".join(entry["file"] for entry in entries)
-    print(f"--- Building {title} ({chapters})", flush=True)
+    files = ", ".join(entry["file"] for entry in chapters)
+    print(f"--- Building {title} ({files})", flush=True)
     result = subprocess.run(
         [
             jb, "build", str(BOOK),
@@ -90,6 +114,9 @@ def build_group(jb, title, entries, common, config):
 
 
 def main(args):
+    statements = "--enunciados" in args
+    args = [arg for arg in args if arg != "--enunciados"]
+
     jb = find_jupyter_book()
     if jb is None:
         sys.exit("jupyter-book not found")
@@ -115,7 +142,7 @@ def main(args):
 
     built, failed = [], []
     for title, entries in groups.items():
-        dest = build_group(jb, title, entries, common, config)
+        dest = build_group(jb, title, entries, common, config, statements)
         if dest:
             built.append(dest)
         else:
