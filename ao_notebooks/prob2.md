@@ -109,11 +109,11 @@ $r_0$(500 nm) = 18 cm. Calcular la resolución de un telescopio de 15 cm de aper
 
 En ambos casos, calcular la resolución a 0° y 45° de distancia cenital.
 
-**2.13** Supongamos una galaxia de 10$^{11}$ masas solares. Esta galaxia está compuesta por dos tipos de estrellas: tipo 1 de 1.1 M$_{\odot}$ y tipo 2 de 60 M$_{\odot}$. Supongamos, además, que 1.1 10$^{10}$ masas solares corresponden a las estrellas de tipo 1 y el resto es de tipo 2.
+**2.13** Supongamos una galaxia de $10^{11}$ masas solares. Esta galaxia está compuesta por dos tipos de estrellas: tipo 1 de 1.1 M$_{\odot}$ y tipo 2 de 60 M$_{\odot}$. Supongamos, además, que $1.1 \times 10^{10}$ masas solares corresponden a las estrellas de tipo 1 y el resto es de tipo 2.
 
 Suponiendo que la magnitud absoluta visible es de 4.4 para las estrellas tipo 1 y -5.7 para las de tipo 2, calcular la magnitud absoluta visible de la galaxia.
 
-**2.14** Supongamos la misma galaxia que en el problema anterior, con 10$^{11}$ masas solares y las mismas dos categorías de estrellas: tipo 1 de 1.1 M$_{\odot}$ y tipo 2 de 60 M$_{\odot}$. De nuevo, 1.1 10$^{10}$ masas solares corresponden a las estrellas de tipo 1 y el resto es de tipo 2.
+**2.14** Supongamos la misma galaxia que en el problema anterior, con $10^{11}$ masas solares y las mismas dos categorías de estrellas: tipo 1 de 1.1 M$_{\odot}$ y tipo 2 de 60 M$_{\odot}$. De nuevo, $1.1 \times 10^{10}$ masas solares corresponden a las estrellas de tipo 1 y el resto es de tipo 2.
 
 Suponiendo que la magnitud absoluta visible es de 4.4 y el color B-V=0.58 para las estrellas tipo 1 y magnitud absoluta visible -5.7 y color B-V=-0.33 para las de tipo 2, calcular el color B-V de la galaxia.
 
