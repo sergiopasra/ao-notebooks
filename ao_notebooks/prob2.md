@@ -20,7 +20,7 @@ Las componentes A y B tienen magnitudes visuales 1.93 y 2.97, respectivamente. �
 
 Con los datos anteriores calcular el radio, la temperatura, la luminosidad, la distancia, la magnitud absoluta visual, la magnitud absoluta bolométrica y la corrección bolométrica. ¿Qué fracción de la energía irradiada por la estrella es del rango visible?.
 
-**2.5** Calcular la temperatura de la fotosfera solar sabiendo que la constante solar es 1.36 kW m$^2$ y el diámetro angular del Sol es de 1918.4 segundos de arco.
+**2.5** Calcular la temperatura efectiva de la fotosfera solar sabiendo que la constante solar es 1.36 kW m$^{-2}$ y el diámetro angular del Sol es de 1918.4 segundos de arco.
 
 **2.6** La estrella Sirio es una estrella doble cuyas componentes A y B tienen aproximadamente el
 mismo color. Sirio A es del tipo espectral A1V. Su magnitud aparente
