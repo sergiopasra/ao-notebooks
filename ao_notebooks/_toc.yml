@@ -69,12 +69,12 @@ chapters:
   - file: problemas2/Problemas2-12
   - file: problemas2/Problemas2-13
   - file: problemas2/Problemas2-14
-- file: prob34
+- file: prob3
   sections:
-  - file: problemas34/Problemas34-01
-  - file: problemas34/Problemas34-02
-- file: prob34
+  - file: problemas3/Problemas3-01
+  - file: problemas3/Problemas3-02
+- file: prob4
   sections:
-  - file: problemas4/Problemas34-03
-  - file: problemas4/Problemas34-04
-  - file: problemas4/Problemas34-05
+  - file: problemas4/Problemas4-03
+  - file: problemas4/Problemas4-04
+  - file: problemas4/Problemas4-05
