@@ -73,8 +73,20 @@ chapters:
   sections:
   - file: problemas3/Problemas3-01
   - file: problemas3/Problemas3-02
+  - file: problemas3/Problemas3-03
+  - file: problemas3/Problemas3-04
+  - file: problemas3/Problemas3-05
+  - file: problemas3/Problemas3-06
+  - file: problemas3/Problemas3-07
 - file: prob4
   sections:
+  - file: problemas4/Problemas4-01
+  - file: problemas4/Problemas4-02
   - file: problemas4/Problemas4-03
   - file: problemas4/Problemas4-04
   - file: problemas4/Problemas4-05
+  - file: problemas4/Problemas4-06
+  - file: problemas4/Problemas4-07
+  - file: problemas4/Problemas4-08
+  - file: problemas4/Problemas4-09
+  - file: problemas4/Problemas4-10
